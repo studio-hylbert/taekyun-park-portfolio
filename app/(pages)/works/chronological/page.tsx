@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import WorkList, { PerformedLegend } from "@/components/WorkList";
+import WorkList from "@/components/WorkList";
 import { works, worksByYear } from "@/content/works";
 
 export const metadata = { title: "Works by Date" };
@@ -39,8 +39,6 @@ export default function WorksChronologicalPage() {
             </section>
           ))}
         </div>
-
-        <PerformedLegend />
       </div>
     </>
   );

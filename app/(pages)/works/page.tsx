@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import WorkList, { PerformedLegend } from "@/components/WorkList";
+import WorkList from "@/components/WorkList";
 import { genreLabels, works, worksByGenre } from "@/content/works";
 
 export const metadata = { title: "Works by Genre" };
@@ -17,7 +17,10 @@ export default function WorksPage() {
       />
 
       <div className="mx-auto w-full max-w-[100rem] px-gutter py-16 md:py-24">
-        <nav className="mb-16 flex max-w-[52rem] flex-wrap gap-x-8 gap-y-3" aria-label="Jump to genre">
+        <nav
+          className="mb-16 flex max-w-[52rem] flex-wrap gap-x-8 gap-y-3"
+          aria-label="Jump to genre"
+        >
           {groups.map((group) => (
             <a
               key={group.genre}
@@ -40,14 +43,18 @@ export default function WorksPage() {
 
         <div className="max-w-[52rem] space-y-20">
           {groups.map((group) => (
-            <section key={group.genre} id={group.genre} className="scroll-mt-24">
-              <h2 className="eyebrow mb-6 text-ink">{genreLabels[group.genre]}</h2>
+            <section
+              key={group.genre}
+              id={group.genre}
+              className="scroll-mt-24"
+            >
+              <h2 className="eyebrow mb-6 text-ink">
+                {genreLabels[group.genre]}
+              </h2>
               <WorkList items={group.items} />
             </section>
           ))}
         </div>
-
-        <PerformedLegend />
       </div>
     </>
   );

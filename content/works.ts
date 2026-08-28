@@ -8,7 +8,11 @@ export type Work = {
   scoring: string;
   /** Instrument families used for the "by instrument" filter. */
   instruments: string[];
-  /** True when the work has received a public performance. */
+  /**
+   * True when the work has received a public performance. Recorded for
+   * reference and cross-checking against `performances.ts`; the listings do not
+   * mark it, so a premiered work and an unperformed one read alike on the page.
+   */
   performed: boolean;
 };
 
