@@ -32,10 +32,10 @@ jobs:
       - name: Resolve Pages URL
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          # Turn Pages on if it is not already, so the repository needs no
-          # manual setup in Settings before the first deploy.
-          enablement: true
+        # Pages is enabled on the repository with its source set to GitHub
+        # Actions. This step only reads that configuration; it deliberately does
+        # not pass `enablement`, because creating a Pages site is not something
+        # the workflow token is permitted to do in this organisation.
 
       - name: Lint
         run: npm run lint
