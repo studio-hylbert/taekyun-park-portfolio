@@ -13,6 +13,10 @@
 #
 # Every output is written with -strip, which removes EXIF: camera body,
 # serial numbers, timestamps, and any GPS tags never reach the repo.
+#
+# Two widths are emitted per art direction because the site is a static export
+# and so has no image optimizer at request time. The width suffixes feed the
+# srcset attributes in components/Hero.tsx and the biography page.
 
 set -euo pipefail
 
@@ -50,19 +54,28 @@ fi
 magick "$SRC" -auto-orient -crop "${W}x${SLICE_H}+0+${SLICE_Y}" +repage "$TMP/base.png"
 magick "$TMP/base.png" -crop "1x${SLICE_H}+0+0"           +repage -resize "${PAD_L}x${SLICE_H}!" "$TMP/left.png"
 magick "$TMP/base.png" -crop "1x${SLICE_H}+$((W - 1))+0"   +repage -resize "${PAD_R}x${SLICE_H}!" "$TMP/right.png"
-magick "$TMP/left.png" "$TMP/base.png" "$TMP/right.png" +append \
-  -resize 2880x -strip -quality 82 -sampling-factor 4:2:0 -interlace Plane "$OUT/hero-wide.jpg"
+magick "$TMP/left.png" "$TMP/base.png" "$TMP/right.png" +append "$TMP/wide.png"
+for w in 1600 2880; do
+  magick "$TMP/wide.png" -resize "${w}x" \
+    -strip -quality 82 -sampling-factor 4:2:0 -interlace Plane "$OUT/hero-wide-${w}.jpg"
+done
 
 # --- Mobile hero: the full vertical frame -----------------------------------
-magick "$SRC" -auto-orient -resize 1600x -strip -quality 82 -interlace Plane "$OUT/hero-portrait.jpg"
+for w in 900 1600; do
+  magick "$SRC" -auto-orient -resize "${w}x" \
+    -strip -quality 82 -interlace Plane "$OUT/hero-portrait-${w}.jpg"
+done
 
 # --- Biography sidebar ------------------------------------------------------
 # Kept at the source aspect rather than cropped to a fixed ratio, so a full-body
 # pose is not cut off at the arms. The component reads the file's dimensions.
-magick "$BIO_SRC" -auto-orient -resize 1200x -strip -quality 84 -interlace Plane "$OUT/portrait.jpg"
+for w in 600 1200; do
+  magick "$BIO_SRC" -auto-orient -resize "${w}x" \
+    -strip -quality 84 -interlace Plane "$OUT/portrait-${w}.jpg"
+done
 
 # --- Open Graph card --------------------------------------------------------
-magick "$OUT/hero-wide.jpg" -resize '1200x630^' -gravity center -extent 1200x630 \
+magick "$OUT/hero-wide-2880.jpg" -resize '1200x630^' -gravity center -extent 1200x630 \
   -strip -quality 85 "$OUT/og.jpg"
 
 for f in "$OUT"/*.jpg; do

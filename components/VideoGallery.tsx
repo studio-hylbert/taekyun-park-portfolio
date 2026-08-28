@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { embedUrl, thumbUrl, watchUrl, type Video } from "@/content/videos";
 
@@ -33,12 +32,12 @@ export default function VideoGallery({ videos }: { videos: Video[] }) {
                   aria-label={`Play ${video.title}, ${video.duration}`}
                   className="group absolute inset-0 block h-full w-full cursor-pointer"
                 >
-                  <Image
+                  <img
                     src={thumbUrl(video)}
                     alt=""
-                    fill
-                    sizes="(min-width: 768px) 45vw, 100vw"
-                    className="object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-hover:opacity-90"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-[1.02] group-hover:opacity-90"
                   />
                   <span
                     aria-hidden

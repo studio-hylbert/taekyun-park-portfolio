@@ -1,43 +1,44 @@
-import Image from "next/image";
 import Link from "next/link";
+import { asset, srcSet } from "@/lib/asset";
 import { site } from "@/content/site";
 import SiteHeader from "./SiteHeader";
 
 /**
- * Full-bleed hero. The source portrait is a 2:3 studio frame, so two crops are
- * art-directed rather than letting one image cover both orientations: a 16:9
- * head-and-shoulders crop on desktop with the subject right of centre, and the
- * full vertical frame on narrow screens.
+ * Full-bleed hero.
+ *
+ * The source portrait is a 2:3 studio frame, so the two crops are art-directed
+ * rather than letting one image cover both orientations: a 16:9 head-to-waist
+ * crop on desktop with the subject right of centre, and the full vertical frame
+ * on narrow screens.
+ *
+ * This is a `<picture>` rather than two `next/image` elements so that exactly
+ * one file is fetched. Two elements toggled with `hidden md:block` would both be
+ * preloaded, since a priority image emits a preload link whether or not it is
+ * displayed.
  */
 export default function Hero() {
   return (
     <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
-      {/* Desktop crop */}
-      <Image
-        src="/images/hero-wide.jpg"
-        alt={`${site.nameKo} portrait`}
-        fill
-        priority
-        placeholder="blur"
-        blurDataURL={site.lqip}
-        sizes="100vw"
-        className="hidden object-cover object-center md:block"
-      />
-      {/* Mobile crop */}
-      <Image
-        src="/images/hero-portrait.jpg"
-        alt=""
-        aria-hidden
-        fill
-        priority
-        placeholder="blur"
-        blurDataURL={site.lqip}
-        sizes="100vw"
-        className="object-cover object-[center_18%] md:hidden"
-      />
+      <picture>
+        <source
+          media="(min-width: 768px)"
+          srcSet={srcSet("hero-wide", [1600, 2880])}
+          sizes="100vw"
+        />
+        <img
+          src={asset("/images/hero-portrait-1600.jpg")}
+          srcSet={srcSet("hero-portrait", [900, 1600])}
+          sizes="100vw"
+          alt={`${site.nameKo} portrait`}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-[center_18%] md:object-center"
+        />
+      </picture>
 
-      {/* Scrim: darkens the empty backdrop on the left so the overlaid nav and
-          quote hold contrast without dimming the face. */}
+      {/* Scrim: bottom-up on narrow screens so the copy sits over darkness with
+          the face clear above it, left-to-right on wide screens so the empty
+          backdrop carries the text and the face is never dimmed. */}
       <div
         aria-hidden
         className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/60 to-ink/25 md:bg-gradient-to-r md:from-ink/85 md:via-ink/40 md:to-transparent"
@@ -83,7 +84,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
         <div className="mx-auto hidden w-full max-w-[100rem] px-gutter pb-10 md:block">
           <div className="flex items-center gap-4">
             <span className="eyebrow text-white/50">Scroll</span>

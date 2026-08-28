@@ -52,15 +52,40 @@ and the `performed` marker all follow from it.
 `performed: true` marks works that have received a public performance; the
 listings render it as ✳ with a legend.
 
-## Site URL
+## Deployment
 
-The domain is not settled, so `site.url` reads `NEXT_PUBLIC_SITE_URL` and falls
-back to `http://localhost:3000`. Set it before deploying, otherwise
-`sitemap.xml` and the Open Graph tags will point at localhost:
+The site is a static export served by GitHub Pages. Pushing to `main` runs
+`.github/workflows/deploy.yml`, which lints, builds, and publishes `out/`.
+There is nothing to run by hand.
+
+Two values come from the environment rather than being written into the source:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_BASE_PATH` | Subdirectory the site is served from. A project repository serves from `/<repo>`, so this must match, or every asset 404s. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for `sitemap.xml` and the Open Graph tags. |
+
+The workflow fills both from `actions/configure-pages`, so neither is duplicated
+in the repository and moving to a custom domain needs no code change: set the
+domain in the repository's Pages settings and the next build picks it up.
+
+To reproduce a deployed build locally:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://example.com npm run build
+NEXT_PUBLIC_BASE_PATH=/taekyun-park-portfolio \
+NEXT_PUBLIC_SITE_URL=https://studio-hylbert.github.io/taekyun-park-portfolio \
+  npm run build
+npx serve out            # or any static file server
 ```
+
+`npm run dev` needs neither variable; it serves from `/`.
+
+Two details that a static export depends on:
+
+- `public/.nojekyll` stops GitHub Pages running the output through Jekyll, which
+  ignores directories beginning with an underscore and would drop all of `_next`.
+- `trailingSlash: true` emits `works/index.html` rather than `works.html`, so
+  routing does not rely on the extension fallback.
 
 ## Media gallery
 
@@ -79,6 +104,13 @@ Adding a video means appending one object to `videos` in `content/videos.ts`. Th
 gallery, the homepage "Watch" section, and both counts follow from it.
 
 ## Images
+
+A static export has no image optimizer, so images are authored at the sizes they
+are served at, and the hero is a hand-written `<picture>` rather than
+`next/image`. That is deliberate: two `next/image` elements toggled with
+`hidden md:block` would both be preloaded, because a priority image emits a
+preload link whether or not it is displayed, so every phone would download the
+desktop crop as well. The `<picture>` fetches exactly one file per viewport.
 
 The source portrait is a 2:3 studio frame, so the crops are art-directed rather
 than produced by letting one file cover every viewport:

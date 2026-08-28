@@ -1,12 +1,30 @@
 import type { NextConfig } from "next";
 
+/**
+ * Deployed as a static export to GitHub Pages.
+ *
+ * Under an organisation's project repository the site is served from a
+ * subdirectory, so `basePath` has to match the repository name. It is read from
+ * the environment rather than hard-coded, which keeps `npm run dev` serving from
+ * `/` and means moving to a custom domain later needs no code change.
+ */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
+  output: "export",
+  basePath,
+  /*
+   * Emit `works/index.html` rather than `works.html`. GitHub Pages will serve
+   * either, but a directory index does not depend on its extension fallback.
+   */
+  trailingSlash: true,
   images: {
-    remotePatterns: [
-      // Video stills for the media gallery are served from YouTube rather than
-      // copied into the repository, so they never go stale.
-      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
-    ],
+    /*
+     * A static export ships no image optimizer. Images are therefore authored at
+     * the sizes they are served at: see scripts/build-images.sh, which emits the
+     * width variants that the srcset attributes reference.
+     */
+    unoptimized: true,
   },
 };
 

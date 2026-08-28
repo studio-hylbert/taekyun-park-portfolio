@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { asset, srcSet } from "@/lib/asset";
 import PageHeader from "@/components/PageHeader";
 import Prose from "@/components/Prose";
 import { bioFull, bioUpdated } from "@/content/bio";
@@ -32,15 +32,16 @@ export default function BiographyPage() {
           </div>
 
           <aside className="md:pt-2">
-            <Image
-              src="/images/portrait.jpg"
-              alt={`${site.nameKo} portrait`}
+            <img
+              src={asset("/images/portrait-1200.jpg")}
+              srcSet={srcSet("portrait", [600, 1200])}
+              sizes="(min-width: 768px) 18rem, 100vw"
               width={1200}
-              height={1600}
-              placeholder="blur"
-              blurDataURL={site.lqip}
-              sizes="(min-width: 768px) 20rem, 100vw"
-              className="w-full bg-paper-alt object-cover"
+              height={1800}
+              alt={`${site.nameKo} portrait`}
+              loading="lazy"
+              decoding="async"
+              className="w-full bg-paper-alt"
             />
             <p className="mt-4 text-[0.85rem] leading-relaxed text-ink-muted">
               {site.name} · {site.tagline}
