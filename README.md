@@ -18,7 +18,7 @@ npm run lint
 app/
   page.tsx              hero + homepage sections
   (pages)/              every inner page, sharing one header/footer layout
-    biography/          full + short
+    biography/
     works/              by genre + by date
     performances/       premieres + arranging credits
     media/              video gallery
@@ -42,7 +42,7 @@ so a work is entered once and appears in each ordering automatically.
 | `works.ts` | the catalogue; `worksByGenre()` and `worksByYear()` derive both listing pages |
 | `performances.ts` | performance history and arranging credits |
 | `cv.ts` | CV sections |
-| `bio.ts` | full and short biography prose |
+| `bio.ts` | the biography, plus the condensed version used as the homepage introduction |
 | `videos.ts` | the YouTube gallery: ids, titles, durations, and which thumbnail variant exists |
 
 Adding a work means appending one object to `works` in `content/works.ts`. The

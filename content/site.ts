@@ -29,14 +29,7 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  {
-    label: "Biography",
-    href: "/biography",
-    children: [
-      { label: "Full", href: "/biography" },
-      { label: "Short", href: "/biography/short" },
-    ],
-  },
+  { label: "Biography", href: "/biography" },
   {
     label: "Works",
     href: "/works",

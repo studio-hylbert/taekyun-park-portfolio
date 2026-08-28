@@ -1,3 +1,7 @@
+/**
+ * Condensed biography. There is no page of its own for it; this is the
+ * introduction on the homepage, and the text to hand to a programme book.
+ */
 export const bioShort = [
   "Taekyun Park is a South Korean composer whose music moves between the orchestral, the choral, and the intimate. A graduate of Kyungsung University in music composition, he was awarded the Absolute First Prize at both the UK International Music Competition and the Van Bach International Music Competition, and Second Prize at the Vivaldi International Music Competition. In September 2026 he begins the Master of Music in Music Theory and Composition at New England Conservatory.",
   "His catalogue of over thirty works spans orchestra, a cappella mass, chamber ensemble, and solo piano. Alongside composing, he works as an arranger for choirs in Busan and teaches privately.",
