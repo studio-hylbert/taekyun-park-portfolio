@@ -30,20 +30,6 @@ export const cv: CvSection[] = [
     ],
   },
   {
-    heading: "Honors and Scholarships",
-    groups: [
-      {
-        entries: [
-          {
-            period: "2014",
-            title: "Entrance Exam Excellence Scholarship for Practical Skills",
-            detail: "Kyungsung University",
-          },
-        ],
-      },
-    ],
-  },
-  {
     heading: "Awards",
     groups: [
       {
